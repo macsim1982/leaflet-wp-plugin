@@ -306,12 +306,17 @@ function setActiveFilter(term, map) {
 
 /**
 * Render category filter buttons in a container.
+*
+* Must receive an Element (from getElementById), not a CSS selector.
+* Shortcode ids may start with a digit (`[leaflet_map id="1"]`); `'#' + id`
+* is then an invalid selector and document.querySelector throws, aborting
+* init for this map and any maps later on the page.
+*
 * @param {Object} categoryMap Map of category slug => {name, color}
-* @param {string} containerSelector CSS selector for container
+* @param {Element} container Filters container element
 * @param {L.Map} map Leaflet map instance
 */
-function renderCategoryFilters(categoryMap, containerSelector, map) {
-    const container = document.querySelector(containerSelector);
+function renderCategoryFilters(categoryMap, container, map) {
     if (!container) return;
     
     container.innerHTML = '';
@@ -371,7 +376,7 @@ document.addEventListener("DOMContentLoaded", function () {
         
         const filtersContainer = document.getElementById(filtersId);
         if (filtersContainer) {
-            renderCategoryFilters(categoryMap, '#' + filtersId, map);
+            renderCategoryFilters(categoryMap, filtersContainer, map);
             showAllCategories(map);
             setActiveFilter('default', map);
             
